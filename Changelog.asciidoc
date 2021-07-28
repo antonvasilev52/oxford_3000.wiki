@@ -16,7 +16,7 @@ Here, `+--source app+` is a filter https://devcenter.heroku.com/articles/logging
  2021-07-28T21:32:12.936653+00:00 app[web.1]: Hello, logs! Right answers: 2
  2021-07-28T21:35:08.216351+00:00 app[web.1]: Hello, logs! Right answers: 0
 
-*お休みなさい!*
+*どうもありがとう、Heroku。お休みなさい!*
 
 
 
