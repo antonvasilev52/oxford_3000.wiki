@@ -1,0 +1,22 @@
+=== 2021-07-29
+
+Deployed the app on Heroku.
+  
+Enabled writing correct answers in Heroku logs by putting this into `+views/results.rb+`:
+
+ <% puts "Hello, logs! Right answers: #{$right_answers}" %>
+
+Now, to view these log, you can enter in your terminal:
+
+ heroku logs --tail -a oxford3000 --source app | grep "Hello"
+
+Here, `+--source app+` is a filter https://devcenter.heroku.com/articles/logging#types-of-logs[to display only App logs]. This will show all GET and PUT requests within the app. We can filter them out by using `+grep "Hello"+`. The output of the command above would be similar to:
+
+ 2021-07-28T21:31:53.560072+00:00 app[web.1]: Hello, logs! Right answers: 3
+ 2021-07-28T21:32:12.936653+00:00 app[web.1]: Hello, logs! Right answers: 2
+ 2021-07-28T21:35:08.216351+00:00 app[web.1]: Hello, logs! Right answers: 0
+
+*お休みなさい!*
+
+
+
