@@ -6,7 +6,7 @@ Enabled writing correct answers in Heroku logs by putting this into `+views/resu
 
  <% puts "Hello, logs! Right answers: #{$right_answers}" %>
 
-Now, to view these log, you can enter in your terminal:
+Now, to view the quiz correct answers in logs, you can enter in your terminal:
 
  heroku logs --tail -a oxford3000 --source app | grep "Hello"
 
