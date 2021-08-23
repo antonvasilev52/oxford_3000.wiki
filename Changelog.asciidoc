@@ -1,3 +1,12 @@
+=== 2021-08-11. Usage Examples
+
+I've implement the fifth check type: **Usage**. It is based on the Thesaurus usage examples. In API, it is stored as a `vis`, which stands for verbal illustrations.
+[quote]
+A verbal illustration is an example sentence illustrating how a word is used in context. It may either be a made-up sentence or a quotation from a cited source.
+
+The app replaces the words in sentences by their part of speech, for example "does this poster I made for the recital meet with your (noun)?" where `(noun)` is a substitution for `approval`.
+
+
 === 2021-08-03. Correct answers and Restart
 
 It could be useful to show the correct answers once the quiz is finished.
@@ -9,6 +18,7 @@ This is very easy:
  $wrong_answers_arr = []
 
 2. And then, we add items to it each time the user answers incorrectly:
+[source,ruby]
 
    if params['definition'] == $right_definition
     $right_answers = $right_answers + 1
@@ -17,15 +27,16 @@ This is very easy:
     $wrong_answers_arr << $word
    end
 
-3. Finally, let's display this data on the Results page:
 
+3. Finally, let's display this data on the Results page:
+[source,erb]
  <h3>Corrections:</h3>
  <% $wrong_answers_arr.each do |answer| %>
   <p><%="#{answer['word']}: #{answer['definition']}"%></p>
  <%end %>
 
 4. Almost forgot about it, but let's also reset this array to zero when a user clicks **Go back**:
-
+[source,ruby]
   if params['reset'] == 'true'
      $right_answers = 0
      $wrong_answers = 0
@@ -36,7 +47,7 @@ This is very easy:
 Very simple.
 
 The restart button is also easy to implement. I want users to be able to click it when the quiz has already started but they want to return to home page:
-
+[source,erb]
  <form method="post" action="/">
   <button name='reset' type="submit" value='true'>Restart 🏳️</button>
  </form>
@@ -48,11 +59,11 @@ The restart button is also easy to implement. I want users to be able to click i
 I finally deployed the app on Heroku.
   
 Enabled writing correct answers in Heroku logs by putting this into `+views/results.rb+`:
-
+[source,erb]
  <% puts "Hello, logs! Right answers: #{$right_answers}" %>
 
 Now, to view the quiz correct answers in logs, you can enter in your terminal:
-
+[source,console]
  heroku logs --tail -a oxford3000 --source app | grep "Hello"
 
 Here, `+--source app+` is a filter https://devcenter.heroku.com/articles/logging#types-of-logs[to display only App logs]. This will show all GET and PUT requests within the app. We can filter them out by using `+grep "Hello"+`. The output of the command above would be similar to:
