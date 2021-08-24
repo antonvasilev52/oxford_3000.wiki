@@ -1,11 +1,36 @@
 === 2021-08-11. Usage Examples
 
-I've implement the fifth check type: **Usage**. It is based on the Thesaurus usage examples. In API, it is stored as a `vis`, which stands for verbal illustrations.
+I've implemented the fifth check type: **Usage**. It is based on the Thesaurus usage examples. In API, it is stored as a `vis`, which stands for verbal illustrations.
 [quote]
 A verbal illustration is an example sentence illustrating how a word is used in context. It may either be a made-up sentence or a quotation from a cited source.
 
-The app replaces the words in sentences by their part of speech, for example "does this poster I made for the recital meet with your (noun)?" where `(noun)` is a substitution for `approval`.
+A user task would be to select a sentence, where a word could fit. Example: For the word `Approximately`, you can choose among the following sentences:
 
+* he left here long (adverb) // correct answer is "ago"
+* it takes (adverb) three hours to drive to Dallas // correct answer is "approximately"
+* completely new to the big city, she nevertheless managed to find her way home (adverb) // correct answer is "alone"
+* call (adverb) for reservations // correct answer is "ahead".
+
+Adding this check type is similar to the previous ones. I also collected data using Merriam-Webster API and put it into a separate file in the form of array. Then, we need to import this file into `main.rb`:
+[source,ruby]
+  require './dictionaries/thesaurus_usage'
+
+
+However, there is a difference. I want the sentences in each question to be examples of the same part of speech. For example, if a word is a noun, all four choices must have sentences with a noun omitted. Otherwise, it would be too easy to guess the right answer.
+ 
+In API, the part of speech is provided by the `fl` attribute, which means functional label.
+[quote]
+Functional label describes the grammatical function of a headword or undefined entry word. It indicates the role the word plays in a sentence, such as "noun", "verb", "adjective", etc. It may also categorize the word in other ways, such as "trademark" or "abbreviation". Also called: part of speech.
+
+So, I get it from API and add to the `$thesaurus_usage` array of hashes:
+[source,ruby]
+  response = http.request(request)
+  parsed_json = JSON.parse(response.body)
+  response_hash = parsed_json[0]
+  functional_label = response_hash['fl']
+  word_array << {'word' => word, 'part' => functional_label, 'definition' => beauty_definition, 'full_definition' => full_definition}
+
+The `full_definition` stores the definition without the word omitted.
 
 === 2021-08-03. Correct answers and Restart
 
@@ -14,7 +39,7 @@ It could be useful to show the correct answers once the quiz is finished.
 This is very easy:
 
 1. First, we declare an empty array:
-
+[source,ruby]
  $wrong_answers_arr = []
 
 2. And then, we add items to it each time the user answers incorrectly:
