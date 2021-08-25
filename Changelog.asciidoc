@@ -1,4 +1,30 @@
+=== 2021-08-25. Sending Feedback.
+
+Users' feedback can improve the app, especially for incorrect definitions.
+What we need is:
+
+* A feedback button on the main page.
+* A tool to send email message from a Ruby app. I choose https://github.com/benprew/pony[pony] by Adam Wiggins and Ben Prew.
+* An SMTP server. I choose https://app.sendgrid.com[SendGrid]. One of the most obvious options was Google but it required some "admin" account for Google Workspace.
+
+==== Sending Form
+
+==== Pony
+I installed it via Gemfile:
+[source,ruby]
+  gem 'pony'
+
+And then:
+[source,ruby]
+  bundle install
+Besides pony 1.13.1, it also installed mini_mime 1.1.1 and mail 2.7.1.
+
+==== SMTP server
+
 === 2021-08-11. Usage Examples
+SendGrid is easy to set up.
+
+
 
 I've implemented the fifth check type: **Usage**. It is based on the Thesaurus usage examples. In API, it is stored as a `vis`, which stands for verbal illustrations.
 [quote]
