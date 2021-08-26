@@ -9,6 +9,18 @@ What we need is:
 
 ==== Sending Form
 
+In the `index.erb` file, I created a very simple form, which sends the POST request to the `/send` route:
+[source,erb]
+  <form class = "feeback" method="post" action="/send">
+  <label for="name">Your name </label>
+  <input type="text" id="name" name="user">
+  <br>
+  <label for="message">Message </label>
+  <input type="text" id="message" name="message">
+  <br>
+  <input type="submit" value="Send">
+  </form>
+
 ==== Pony
 I installed it via Gemfile:
 [source,ruby]
