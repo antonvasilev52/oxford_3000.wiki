@@ -4,8 +4,8 @@ Users' feedback can improve the app, especially for incorrect definitions.
 What we need is:
 
 * A feedback button on the main page.
-* A tool to send email message from a Ruby app. I choose https://github.com/benprew/pony[pony] by Adam Wiggins and Ben Prew.
-* An SMTP server. I choose https://app.sendgrid.com[SendGrid]. One of the most obvious options was Google but it required some "admin" account for Google Workspace.
+* A tool to send email message from a Ruby app. I chose https://github.com/benprew/pony[pony] by Adam Wiggins and Ben Prew.
+* An SMTP server. I chose https://app.sendgrid.com[SendGrid]. One of the most obvious options was Google but it required some "admin" account for Google Workspace.
 
 ==== Sending Form
 
