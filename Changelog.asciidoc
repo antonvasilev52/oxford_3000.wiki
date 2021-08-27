@@ -29,12 +29,34 @@ I installed it via Gemfile:
 And then:
 [source,ruby]
   bundle install
-Besides pony 1.13.1, it also installed mini_mime 1.1.1 and mail 2.7.1.
+
+Besides pony 1.13.1, it also installed `mini_mime 1.1.1` and `mail 2.7.1`.
+
+Now, you can use Pony methods to send email messages:
+[source,ruby]
+  Pony.mail({
+    :to => 'you@example.com',
+    :subject => "Message from #{params[:user]}",
+    :body => "Message: #{params[:message]}
+    :via => :smtp,
+    :via_options => {..}
+  })
+
+As you can see, the email subject would be what a user entered in the **Your name** text box (provided by the `user` parameter) and the email content (or "body") would be what a user entered in the **Message** text box (`message` parameter).
 
 ==== SMTP server
 
+SendGrid was easy to set up. You only need to sign up, confirm your account, and get an API key.
+Later, I tried another mail provider, Sendinblue, just to try. Their approaches are similar. The important part is to store the API key as an environment variable, not directly in your source code because it can be stolen by spammers if you make it visible in GitHub or other version control systems. So, in the `password` attribute of `Pony.mail` method you may have something like this:
+[source,ruby]
+      :password => ENV['sendinblue'],
+
+which retrieves the value of the `sendinblue` environment variable.
+
+In Heroku, which I use for deploy, you can easily create https://devcenter.heroku.com/articles/config-vars[Config Vars] to store your API keys. As always with Heroku, it worked seamlessly, without any difficulty or surprise.
+
 === 2021-08-11. Usage Examples
-SendGrid is easy to set up.
+
 
 
 
