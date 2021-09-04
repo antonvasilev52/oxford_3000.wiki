@@ -1,6 +1,6 @@
 === 2021-09-03. Email template
 
-Previously, the email template (sent using the **Feedback** button) was unadorned, it was just a line of text:
+Previously, the email messages (sent using the **Feedback** button) was unadorned, it was just a line of text:
 [source,ruby]
     Pony.mail(:to => ..., :via => :smtp, :from => ...,
             :subject => "Message from #{params[:user]}",
