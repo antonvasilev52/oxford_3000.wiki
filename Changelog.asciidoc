@@ -1,4 +1,27 @@
-=== 2021-08-25. Sending Feedback.
+=== 2021-09-03. Email template
+
+Previously, the email template (sent using the **Feedback** button) was unadorned, it was just a line of text:
+[source,ruby]
+    Pony.mail(:to => ..., :via => :smtp, :from => ...,
+            :subject => "Message from #{params[:user]}",
+            :body => "Message: #{params[:message]}.\nIP: #{request.ip}.\nUser agent: #{request.user_agent}.",
+    } )
+
+But it is also possible to reference an ERB template from this `body` parameter, for example:
+[source,ruby]
+  :body => erb(:mailer),
+
+`erb(:mailer)` means we have to create a `mailer.erb` file within the `views` directory. This file will be a template for emails messages sent by the app users as a feedback. It can use regular HTML tags and some Ruby, just like any other ERB file. For example:
+[source,erb]
+  <h2>Oxford3000: message from <span><%="#{params[:user]}"%></span></h2>
+  <h4>Message</h4>
+  <p><%="#{params[:message]}"%></p>
+  <h4>Sent from</h4>
+  <p<%="#{request.user_agent}"%></p>
+  <h4>Date and time</h4>
+  <p><%="#{Time.now}"%></p>
+
+=== 2021-08-25. Sending Feedback
 
 Users' feedback can improve the app, especially for incorrect definitions.
 What we need is:
