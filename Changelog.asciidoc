@@ -1,3 +1,41 @@
+=== 2021-09-25. Highlighting the correct answer
+
+Showing the correct answers *after* the quiz is OK but it would be also great to mark an option as "correct" right after it was selected.
+It will take three steps: defining styles, applying them, and sleep.
+
+==== Defining styles
+
+It will be simple: highlight the correct answer in green, and the wrong answer in DimGray:
+[source,css]
+  .correctOption. {   color: yellowgreen;   }
+  .correctOption::before {   content: " ✅ ";   }
+  .wrongOption {   color: DimGray;   }
+
+==== Applying styles
+
+For testing purposes, let's create a paragraph `p` with the correct answer in it. We will then compare its content (`innerText`) with the content of each of the options. This implementation only highlights the correct option; it does not mark in any special style the options that the user selected:
+[source,javascript]
+<p id="correct"><%=$right_definition %></p>
+<form method="post" action="/quiz" onsubmit="showCorrect()">
+  <script>function showCorrect(){
+            let x = document.getElementById("correct");
+            let y = document.getElementsByTagName("label");
+            for (let i = 0; i < 4; i++) {
+                if (y[i].innerText == x.innerText) {
+                      y[i].classList.add("correctOption");
+                    }
+                else {
+                      y[i].classList.add("wrongOption");
+                }
+            }
+  }
+
+==== Sleep
+
+It's not about dozing off 😴. We need to pause submitting the form so that the applied style is displayed to the user for a certain period before the route takes them to the next question. For this, I'll use https://ruby-doc.org/core-2.2.3/Kernel.html#method-i-sleep[sleep], a built-in method of the Ruby Kernel. For example, `sleep 1` will postpone the thread for 1 second.
+
+*どうもありがとう、Sleep。お休みなさい!*
+
 === 2021-09-03. Email template
 
 Previously, the email messages (sent using the **Feedback** button) was unadorned, it was just a line of text:
