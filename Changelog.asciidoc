@@ -1,3 +1,27 @@
+=== 2026-10-19. Ruby updates
+
+Decided to check this app and found out that Render now https://render-www.onrender.com/docs/ruby-version[requires a specific version of Ruby] to be able to deploy there.
+As of 19th of October 2026, it's `3.1.0` while the app used 2.7.2. This results in the following error when trying to deploy the app:
+
+```
+08:41:29 PM ==> Only Ruby versions above 3.1.0 are supported, you have requested 2.7.2
+```
+
+A simple update in Gemfile + Gemfile.lock turned to be not enough because it lead to the following error (at the boot, not build stage, 40 seconds later):
+
+```
+/opt/render/project/.gems/ruby/3.3.0/gems/mail-2.7.1/lib/mail.rb:9:in `require': cannot load such file -- net/smtp (LoadError)
+```
+
+Starting in Ruby 3.1, network-related protocols like `net-smtp`, `net-imap`, and `net-pop` https://bugs.ruby-lang.org/issues/17873[were removed] from the Ruby standard library core by (by Hiroshi SHIBATA (hsbt) over 5 years ago) and demoted to separate bundled gems.
+So the solution is to add the extracted gems to Gemfile or simply bump the `mail` gem version to 2.8+, which I did (from 2.7.1 to 2.9.1).
+
+The result: `==> Your service is live 🎉`.
+
+So we now use Ruby 3.3.4 (released on July 9, 2024) instead of Ruby 2.7.2 (released on October 2, 2020 😮) — 4-years upgrade!
+Ruby 4.0.0 was released in December 2025 and they are currently working on 4.1.0.
+
+
 === 2021-09-25. Highlighting the correct answer
 
 Showing the correct answers *after* the quiz is OK but it would be also great to mark an option as "correct" right after it was selected.
