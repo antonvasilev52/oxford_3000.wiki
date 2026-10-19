@@ -1,3 +1,27 @@
+=== 2026-10-19. Pony retires 🐴
+
+The Ruby update below got the app deployed... but the **Feedback** button started returning a 500.
+The Render logs showed this:
+
+```
+2026-10-19 19:22:52 - Net::OpenTimeout - execution expired:
+  .../net-smtp-0.5.2/lib/net/smtp.rb:659:in `tcp_socket'
+```
+
+No auth error, no wrong API key — the TCP connection to `smtp-relay.brevo.com:587` never even got established; the request just gave up after 5 seconds of waiting.
+It turns out that, as of September 26, 2025, Render https://render.com/docs/free#free-web-services[blocks outbound SMTP] (ports 25, 465 and 587) on free instances. The pony was healthy; the stable had been locked. 🐴🔒
+
+HTTPS (port 443) is not blocked, though. So the `/send` route now calls the https://developers.brevo.com/reference/send-transational-emails[Brevo transactional email API] over port 443 with plain `Net::HTTP` — no new gems needed:
+[source,ruby]
+  uri = URI('https://api.brevo.com/v3/smtp/email')
+
+It still uses the same `mailer.erb` template from 2021.
+
+Requires a *restricted* Brevo API key (Transactional email: All is enough — no need to hand a stranger the whole house) stored as the `BREVO_API_KEY` environment variable.
+
+So `pony` and `mail` are no longer used by the app. So long, Pony, and thank you for 5 years of faithful message delivery. 🐎
+
+
 === 2026-10-19. Ruby updates
 
 Decided to check this app and found out that Render now https://render-www.onrender.com/docs/ruby-version[requires a specific version of Ruby] to be able to deploy there.
